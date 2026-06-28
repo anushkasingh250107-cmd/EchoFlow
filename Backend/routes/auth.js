@@ -2,6 +2,7 @@ const express = require("express")
 const bcrypt = require("bcryptjs")
 const jwt = require("jsonwebtoken")
 const User = require("../models/User")
+const authMiddleware = require("../middleware/auth")
 
 const router = express.Router()
 
@@ -140,15 +141,11 @@ router.post("/login", async (req, res) => {
 
 // ─── GET /auth/me ────────────────────────────────────────────
 // Returns the currently logged in user
-// Protected — requires a valid JWT token
-router.get("/me", async (req, res) => {
+// GET /auth/me — get currently logged in user
+// authMiddleware runs first — verifies token — attaches req.userId
+router.get("/me", authMiddleware, async (req, res) => {
   try {
-    // req.userId is attached by auth middleware
-    // We will add the middleware soon
-    // For now this route is temporarily unprotected for testing
-    const { userId } = req.query
-
-    const user = await User.findById(userId)
+    const user = await User.findById(req.userId)
       .select("-passwordHash")
 
     if (!user) {
