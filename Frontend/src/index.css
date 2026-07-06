@@ -1,1 +1,7 @@
 @import "tailwindcss";
+@theme {
+  --font-heading: "Playfair Display", serif;
+  --font-script: "Dancing Script", cursive;
+  --font-miama: "Miama", cursive;
+  --font-Zen: "Zen Dots", cursive;
+}

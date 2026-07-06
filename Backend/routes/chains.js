@@ -1,6 +1,9 @@
 const express = require("express")
 const Chain = require("../models/Chain")
 const authMiddleware = require("../middleware/auth")
+const Contribution = require("../models/Contribution")
+const Invite = require("../models/Invite")
+const DailyWrite = require("../models/DailyWrite")
 
 const router = express.Router()
 
@@ -65,28 +68,32 @@ router.post("/", authMiddleware, async (req, res) => {
 })
 
 // ─── GET /chains ──────────────────────────────────────────────
-// Get all public completed chains — for the explore feed
+// Get all public chains — for the explore feed
 // No auth needed — anyone can see public chains
 router.get("/", async (req, res) => {
   try {
-    const { type } = req.query
+    const { type, search, mode } = req.query
 
-    // Build the query
-    // Always filter public and complete chains
     const query = {
       isPublic: true,
-      isComplete: true,
     }
 
-    // If type is provided — filter by that type too
     if (type) {
       query.type = type
+    }
+
+    if (mode) {
+      query.mode = mode
+    }
+
+    if (search) {
+      query.prompt = { $regex: search, $options: "i" }
     }
 
     const chains = await Chain.find(query)
       .populate("createdBy", "username displayName avatar")
       .populate("members", "username displayName avatar")
-      .sort({ createdAt: -1 }) // newest first
+      .sort({ createdAt: -1 })
 
     res.status(200).json({ chains })
 
@@ -263,6 +270,38 @@ router.patch("/:id/complete", authMiddleware, async (req, res) => {
 
   } catch (error) {
     console.error("Complete chain error:", error)
+    res.status(500).json({ error: "Something went wrong" })
+  }
+})
+
+// ─── DELETE /chains/:id ────────────────────────────────────────
+// Delete a chain and everything tied to it
+// Only the creator can delete
+router.delete("/:id", authMiddleware, async (req, res) => {
+  try {
+    const chain = await Chain.findById(req.params.id)
+
+    if (!chain) {
+      return res.status(404).json({ error: "Chain not found" })
+    }
+
+    // Only the creator can delete — not just any member
+    if (chain.createdBy.toString() !== req.userId) {
+      return res.status(403).json({
+        error: "Only the creator can delete this chain"
+      })
+    }
+
+    // Clean up everything tied to this chain
+    await Contribution.deleteMany({ chainId: chain._id })
+    await Invite.deleteMany({ chainId: chain._id })
+    await DailyWrite.deleteMany({ chainId: chain._id })
+    await Chain.findByIdAndDelete(chain._id)
+
+    res.status(200).json({ message: "Chain deleted successfully" })
+
+  } catch (error) {
+    console.error("Delete chain error:", error)
     res.status(500).json({ error: "Something went wrong" })
   }
 })
