@@ -31,8 +31,8 @@ export default function Login() {
   }
 
   return (
-    <div className="max-w-md mx-auto mt-16 p-6 border rounded-lg">
-      <h1 className="text-2xl font-bold mb-4">Log in</h1>
+    <div className="max-w-md mx-auto mt-16 p-6 text-white border rounded-lg">
+      <h1 className="text-2xl font-bold text-white mb-4">Log in</h1>
       <form onSubmit={handleSubmit} className="space-y-4">
         <input
           name="email"
@@ -56,7 +56,7 @@ export default function Login() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full bg-black text-white rounded py-2"
+         className="w-full bg-rose-300 hover:scale-90  text-white rounded-full py-2"
         >
           {loading ? "Logging in..." : "Log in"}
         </button>
