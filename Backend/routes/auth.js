@@ -1,12 +1,13 @@
-const express = require("express")
+﻿const express = require("express")
 const bcrypt = require("bcryptjs")
 const jwt = require("jsonwebtoken")
 const User = require("../models/User")
 const authMiddleware = require("../middleware/auth")
+const loginRateLimit = require("../middleware/loginRateLimit")
 
 const router = express.Router()
 
-// ─── Helper function ─────────────────────────────────────────
+// â”€â”€â”€ Helper function â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 // Creates a JWT token containing the user's ID
 // Called after both register and login
 const createToken = (userId) => {
@@ -17,7 +18,7 @@ const createToken = (userId) => {
   )
 }
 
-// ─── POST /auth/register ─────────────────────────────────────
+// â”€â”€â”€ POST /auth/register â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 router.post("/register", async (req, res) => {
   try {
     // Get the values React sent in the request body
@@ -31,9 +32,9 @@ router.post("/register", async (req, res) => {
     }
 
     // Check password is long enough
-    if (password.length < 6) {
+    if (password.length < 12 || Buffer.byteLength(password, "utf8") > 72) {
       return res.status(400).json({
-        error: "Password must be at least 6 characters"
+        error: "Password must be at least 12 characters and no more than 72 bytes"
       })
     }
 
@@ -54,9 +55,9 @@ router.post("/register", async (req, res) => {
     }
 
     // Hash the password before saving
-    // 10 is salt rounds — industry standard
+    // 10 is salt rounds â€” industry standard
     // Higher = more secure but slower
-    const passwordHash = await bcrypt.hash(password, 10)
+    const passwordHash = await bcrypt.hash(password, 12)
 
     // Save the new user to MongoDB
     const user = await User.create({
@@ -88,13 +89,13 @@ router.post("/register", async (req, res) => {
   }
 })
 
-// ─── POST /auth/login ────────────────────────────────────────
-router.post("/login", async (req, res) => {
+// â”€â”€â”€ POST /auth/login â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+router.post("/login", loginRateLimit, async (req, res) => {
   try {
     const { email, password } = req.body
 
     // Check fields are present
-    if (!email || !password) {
+    if (!email || !password || Buffer.byteLength(password, "utf8") > 72) {
       return res.status(400).json({
         error: "Please provide email and password"
       })
@@ -139,10 +140,10 @@ router.post("/login", async (req, res) => {
   }
 })
 
-// ─── GET /auth/me ────────────────────────────────────────────
+// â”€â”€â”€ GET /auth/me â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 // Returns the currently logged in user
-// GET /auth/me — get currently logged in user
-// authMiddleware runs first — verifies token — attaches req.userId
+// GET /auth/me â€” get currently logged in user
+// authMiddleware runs first â€” verifies token â€” attaches req.userId
 router.get("/me", authMiddleware, async (req, res) => {
   try {
     const user = await User.findById(req.userId)
@@ -161,3 +162,4 @@ router.get("/me", authMiddleware, async (req, res) => {
 })
 
 module.exports = router
+
