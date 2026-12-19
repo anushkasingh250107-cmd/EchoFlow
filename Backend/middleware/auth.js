@@ -1,6 +1,7 @@
 const jwt = require("jsonwebtoken")
+const User = require("../models/User")
 
-const authMiddleware = (req, res, next) => {
+const authMiddleware = async (req, res, next) => {
   try {
     // Step 1 — read the Authorization header
     // React sends it like: "Bearer eyJhbGci..."
@@ -31,9 +32,12 @@ const authMiddleware = (req, res, next) => {
 
     // Step 6 — attach userId to request
     // Every route after this can use req.userId
-    req.userId = decoded.id
+    const user = await User.findById(decoded.id).select("tokenVersion")
+    if (!user || (decoded.tokenVersion || 0) !== (user.tokenVersion || 0)) {
+      return res.status(401).json({ error: "Session expired. Please log in again." })
+    }
 
-    // Step 7 — pass control to the next function
+    req.userId = decoded.id
     next()
 
   } catch (error) {
@@ -48,7 +52,8 @@ const authMiddleware = (req, res, next) => {
         error: "Invalid token. Please log in again."
       })
     }
-    res.status(401).json({ error: "Authentication failed" })
+    console.error("Authentication check failed")
+    res.status(500).json({ error: "Unable to verify the session right now" })
   }
 }
 

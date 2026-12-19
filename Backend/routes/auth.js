@@ -1,4 +1,4 @@
-﻿const express = require("express")
+const express = require("express")
 const bcrypt = require("bcryptjs")
 const jwt = require("jsonwebtoken")
 const User = require("../models/User")
@@ -10,9 +10,9 @@ const router = express.Router()
 // â”€â”€â”€ Helper function â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 // Creates a JWT token containing the user's ID
 // Called after both register and login
-const createToken = (userId) => {
+const createToken = (userId, tokenVersion = 0) => {
   return jwt.sign(
-    { id: userId },
+    { id: userId, tokenVersion },
     process.env.JWT_SECRET,
     { expiresIn: "7d" }
   )
@@ -68,7 +68,7 @@ router.post("/register", async (req, res) => {
     })
 
     // Create a JWT token for this user
-    const token = createToken(user._id)
+    const token = createToken(user._id, user.tokenVersion || 0)
 
     // Send back the token and user details
     // Never send passwordHash back to the frontend
@@ -121,7 +121,7 @@ router.post("/login", loginRateLimit, async (req, res) => {
     }
 
     // Create token and send back
-    const token = createToken(user._id)
+    const token = createToken(user._id, user.tokenVersion || 0)
 
     res.status(200).json({
       token,

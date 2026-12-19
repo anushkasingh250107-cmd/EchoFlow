@@ -1,4 +1,4 @@
-﻿require("dotenv").config()
+require("dotenv").config()
 
 const express = require("express")
 const cors = require("cors")
@@ -25,6 +25,7 @@ app.use(cors({
 
 // â”€â”€â”€ Routes â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 const authRoutes         = require("./routes/auth")
+const passwordResetRoutes = require("./routes/passwordReset")
 const promptRoutes       = require("./routes/prompts")
 const chainRoutes        = require("./routes/chains")
 const contributionRoutes = require("./routes/contributions")
@@ -32,6 +33,7 @@ const inviteRoutes       = require("./routes/invites")
 const userRoutes         = require("./routes/users")
 
 app.use("/auth",                     authRoutes)
+app.use("/auth",                     passwordResetRoutes)
 app.use("/prompts",                  promptRoutes)
 app.use("/chains",                   chainRoutes)
 app.use("/chains/:id/contributions", contributionRoutes)
@@ -62,5 +64,3 @@ const PORT = process.env.PORT || 5000
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`)
 })
-
-
