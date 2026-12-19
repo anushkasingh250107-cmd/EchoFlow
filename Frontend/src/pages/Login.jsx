@@ -61,6 +61,7 @@ export default function Login() {
           {loading ? "Logging in..." : "Log in"}
         </button>
       </form>
+      <p className="text-sm mt-3"><Link to="/forgot-password">Forgot password?</Link></p>
       <p className="text-sm mt-4">
         Don't have an account? <Link to="/register">Register</Link>
       </p>

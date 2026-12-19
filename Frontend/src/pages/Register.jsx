@@ -67,11 +67,11 @@ export default function Register() {
         <input
           name="password"
           type="password"
-          placeholder="Password (min 6 characters)"
+          placeholder="Password (min 12 characters)"
           value={form.password}
           onChange={handleChange}
           className="w-full border rounded px-3 py-2"
-          minLength={6}
+          minLength={12}
           required
         />
         {error && <p className="text-red-500 text-sm">{error}</p>}
