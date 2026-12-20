@@ -18,6 +18,9 @@ export default function Chain() {
   const [content, setContent] = useState("")
   const [submitting, setSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState("")
+  const [suggestions, setSuggestions] = useState([])
+  const [suggesting, setSuggesting] = useState(false)
+  const [suggestionError, setSuggestionError] = useState("")
 
   const [inviteUrl, setInviteUrl] = useState("")
   const [inviteError, setInviteError] = useState("")
@@ -66,6 +69,19 @@ export default function Chain() {
     }
   }
 
+  const handleGetSuggestions = async () => {
+    setSuggestionError("")
+    setSuggestions([])
+    setSuggesting(true)
+    try {
+      const response = await api.post(`/ai/chains/${id}/suggestions`)
+      setSuggestions(response.data.suggestions || [])
+    } catch (err) {
+      setSuggestionError(err.response?.data?.error || "AI suggestions are unavailable right now.")
+    } finally {
+      setSuggesting(false)
+    }
+  }
   const handleTogglePrivacy = async () => {
     try {
       const res = await api.patch(`/chains/${id}/privacy`, { isPublic: !chain.isPublic })
@@ -149,7 +165,7 @@ export default function Chain() {
           <h1 className="text-xl font-bold mb-1 bg-rose-200 border-2 rounded-lg text-pink-700 pl-3">
             {chain.prompt}
           </h1>
-          <p className="text-sm text-gray-700 bg-brown-100 text-white rounded-lg">
+          <p className="text-sm bg-brown-100 text-white rounded-lg">
             {chain.mode === "friends"
               ? `Friends mode · ${chain.members.length} of 6 members`
               : "Community mode"}
@@ -266,7 +282,38 @@ export default function Chain() {
               </button>
             </div>
             {submitError && <p className="text-xs text-red-500 mt-2">{submitError}</p>}
-          </form>
+            {chain.type === "story" && canWrite && (
+              <div className="mt-3 space-y-2">
+                <button
+                  type="button"
+                  onClick={handleGetSuggestions}
+                  disabled={suggesting || submitting}
+                  className="text-sm px-3 py-2 rounded border border-rose-300 text-rose-700 disabled:opacity-50"
+                >
+                  {suggesting ? "Thinking of ideas..." : "Suggest what happens next"}
+                </button>
+                <p className="text-xs text-gray-500">
+                  Recent story text is sent to Google Gemini. Google may use free-tier prompts and responses to improve its products, so avoid private details. Review, edit, or ignore ideas; nothing is added automatically.
+                </p>
+                {suggestionError && <p role="alert" className="text-xs text-red-500">{suggestionError}</p>}
+                {suggestions.length > 0 && (
+                  <div className="space-y-2" aria-live="polite">
+                    {suggestions.map((suggestion, index) => (
+                      <div key={`${index}-${suggestion.slice(0, 20)}`} className="rounded border border-rose-200 bg-white p-3 text-gray-800">
+                        <p className="text-sm">{suggestion}</p>
+                        <button
+                          type="button"
+                          onClick={() => setContent((current) => current.trim() ? `${current.trim()}\n\n${suggestion}` : suggestion)}
+                          className="mt-2 text-xs font-medium text-rose-700 underline"
+                        >
+                          Add to my draft
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}          </form>
         </div>
       )}
     </div>
