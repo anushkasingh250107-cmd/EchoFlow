@@ -25,6 +25,7 @@ app.use(cors({
 
 // â”€â”€â”€ Routes â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 const authRoutes         = require("./routes/auth")
+const aiRoutes           = require("./routes/ai")
 const passwordResetRoutes = require("./routes/passwordReset")
 const promptRoutes       = require("./routes/prompts")
 const chainRoutes        = require("./routes/chains")
@@ -33,6 +34,7 @@ const inviteRoutes       = require("./routes/invites")
 const userRoutes         = require("./routes/users")
 
 app.use("/auth",                     authRoutes)
+app.use("/ai",                       aiRoutes)
 app.use("/auth",                     passwordResetRoutes)
 app.use("/prompts",                  promptRoutes)
 app.use("/chains",                   chainRoutes)
