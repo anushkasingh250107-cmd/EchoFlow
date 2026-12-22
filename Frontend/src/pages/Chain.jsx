@@ -153,16 +153,16 @@ export default function Chain() {
   if (!chain) return null
 
   return (
-    <div className="max-w-2xl text-white mx-auto p-6">
+    <div className="max-w-2xl text-white mx-auto p-4 sm:p-6">
 
       {/* Header */}
       <div className="flex justify-between items-start mb-4 flex-wrap gap-3">
-        <div>
+        <div className="min-w-0 break-words">
           <span className="text-xs px-2 py-1 rounded-full bg-purple-100 text-purple-700 uppercase font-medium">
             {chain.type}
           </span>
           <p className="text-xs text-gray-400 uppercase tracking-wide mb-1">Starting theme</p>
-          <h1 className="text-xl font-bold mb-1 bg-rose-200 border-2 rounded-lg text-pink-700 pl-3">
+          <h1 className="text-xl font-bold mb-1 bg-rose-200 border-2 rounded-lg text-pink-700 px-3 py-1 break-words">
             {chain.prompt}
           </h1>
           <p className="text-sm bg-brown-100 text-white rounded-lg">
@@ -179,7 +179,7 @@ export default function Chain() {
             <>
               <button
                 onClick={handleGenerateInvite}
-                className="text-x px-3 py-1.5 border rounded bg-rose-400 text-white hover:scale-95"
+                className="text-sm px-3 py-2 border rounded bg-rose-400 text-white hover:scale-95"
               >
                 Invite friend
               </button>
@@ -213,7 +213,7 @@ export default function Chain() {
 
       {/* Invite link box */}
       {inviteUrl && (
-        <div className="mb-4 flex items-center gap-2">
+        <div className="mb-4 flex flex-col sm:flex-row sm:items-center gap-2">
           <div className="flex-1 p-3 border rounded bg-gray-50 text-sm break-all text-gray-800">
             {inviteUrl}
           </div>
@@ -236,7 +236,7 @@ export default function Chain() {
         {contributions.map((c, index) => {
           const authorName = c.isAnonymous ? "Anonymous" : c.authorId?.displayName || c.authorId?.username
           return (
-            <div key={c._id} className="border rounded-xl p-4">
+            <div key={c._id} className="min-w-0 break-words border rounded-xl p-4">
               <div className="flex items-center gap-2 mb-2">
                 <div className="w-6 h-6 rounded-full bg-gray-200 flex items-center justify-center text-xs font-medium">
                   {c.isAnonymous ? "?" : getInitials(authorName)}
@@ -244,7 +244,7 @@ export default function Chain() {
                 <span className="text-sm text-white font-medium">{authorName}</span>
                 <span className="text-xs text-gray-400">· para {index + 1}</span>
               </div>
-              <p className="text-sm leading-relaxed">{c.content}</p>
+              <p className="text-sm leading-relaxed whitespace-pre-wrap break-words">{c.content}</p>
             </div>
           )
         })}
@@ -313,7 +313,8 @@ export default function Chain() {
                   </div>
                 )}
               </div>
-            )}          </form>
+            )}
+          </form>
         </div>
       )}
     </div>

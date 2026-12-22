@@ -31,7 +31,7 @@ export default function Login() {
   }
 
   return (
-    <div className="max-w-md mx-auto mt-16 p-6 text-white border rounded-lg">
+    <div className="max-w-md mx-4 sm:mx-auto mt-6 sm:mt-16 p-4 sm:p-6 text-white border rounded-lg">
       <h1 className="text-2xl font-bold text-white mb-4">Log in</h1>
       <form onSubmit={handleSubmit} className="space-y-4">
         <input

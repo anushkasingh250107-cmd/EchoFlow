@@ -73,10 +73,10 @@ export default function Home() {
   const filteredChains = filter === "all" ? chains : chains.filter((c) => c.type === filter)
 
   return (
-    <div className="max-w-6xl mx-auto p-6">
+    <div className="max-w-6xl mx-auto p-4 sm:p-6">
 
       {/* Welcome + actions */}
-      <div className="flex items-center justify-between mb-8">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 sm:mb-8">
   <div>
     <p className="font-script text-3xl text-white italic">
       welcome {user.displayName}
@@ -86,7 +86,7 @@ export default function Home() {
       Create, Collaborate, Connect
     </h1>
   </div>
-  <div className="flex gap-3">
+  <div className="flex flex-wrap gap-3">
     <Link to="/explore" className="bg-rose-300 hover:scale-95 px-4 py-2 rounded font-medium">
       Explore Chains
     </Link>
@@ -143,7 +143,7 @@ export default function Home() {
         <h2 className="text-lg text-white font-medium">My chains</h2>
       </div>
 
-      <div className="flex gap-2  mb-6">
+      <div className="flex flex-wrap gap-2 mb-6">
         {["all", "story", "debate", "perspective", "appreciation"].map((t) => (
           <button
             key={t}
@@ -167,7 +167,7 @@ export default function Home() {
           <Link
             key={chain._id}
             to={`/chains/${chain._id}`}
-            className="border rounded-xl bg-rose-300 p-4 hover:border-gray-400 transition"
+            className="min-w-0 break-words border rounded-xl bg-rose-300 p-4 hover:border-gray-400 transition"
           >
             <div className="flex justify-between items-start mb-2">
               <span className="text-xs px-2 py-0.5 rounded bg-gray-100">{chain.type}</span>

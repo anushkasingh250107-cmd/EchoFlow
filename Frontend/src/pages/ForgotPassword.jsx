@@ -24,7 +24,7 @@ export default function ForgotPassword() {
   }
 
   return (
-    <main className="max-w-md mx-auto mt-16 p-6 text-white border rounded-lg">
+    <main className="max-w-md mx-4 sm:mx-auto mt-6 sm:mt-16 p-4 sm:p-6 text-white border rounded-lg">
       <h1 className="text-2xl font-bold mb-4">Forgot password?</h1>
       <p className="text-sm mb-4">Enter the email address on your account and we’ll send a reset link if it matches.</p>
       <form onSubmit={handleSubmit} className="space-y-4">

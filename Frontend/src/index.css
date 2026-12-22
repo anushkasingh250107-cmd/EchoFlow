@@ -5,3 +5,9 @@
   --font-miama: "Miama", cursive;
   --font-Zen: "Zen Dots", cursive;
 }
+
+@media (max-width: 767px) {
+  input, textarea, select {
+    font-size: 1rem;
+  }
+}

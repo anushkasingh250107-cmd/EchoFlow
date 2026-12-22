@@ -32,7 +32,7 @@ export default function ResetPassword() {
   }
 
   return (
-    <main className="max-w-md mx-auto mt-16 p-6 text-white border rounded-lg">
+    <main className="max-w-md mx-4 sm:mx-auto mt-6 sm:mt-16 p-4 sm:p-6 text-white border rounded-lg">
       <h1 className="text-2xl font-bold mb-4">Choose a new password</h1>
       {!token ? (
         <p className="text-sm">This reset link is missing or invalid. <Link to="/forgot-password">Request another link</Link>.</p>

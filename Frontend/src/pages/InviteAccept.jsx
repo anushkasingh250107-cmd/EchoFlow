@@ -55,7 +55,7 @@ export default function InviteAccept() {
   if (loading) return <p className="p-6 text-sm text-gray-500">Loading invite...</p>
   if (error) {
     return (
-      <div className="max-w-md mx-auto mt-16 p-6 border rounded-lg bg-white text-center">
+      <div className="max-w-md mx-4 sm:mx-auto mt-6 sm:mt-16 p-4 sm:p-6 border rounded-lg bg-white text-center">
         <p className="text-sm text-red-500 mb-4">{error}</p>
         <Link to="/dashboard" className="text-sm underline">Back to Dashboard</Link>
       </div>
@@ -64,10 +64,10 @@ export default function InviteAccept() {
   if (!preview) return null
 
   return (
-    <div className="max-w-md mx-auto mt-16 p-6 border rounded-lg bg-white">
+    <div className="max-w-md mx-4 sm:mx-auto mt-6 sm:mt-16 p-4 sm:p-6 border rounded-lg bg-white">
       <p className="text-xs uppercase text-gray-400 mb-1">{preview.type}</p>
       <p className="text-xs text-gray-400 uppercase tracking-wide mb-1">Starting prompt</p>
-<h1 className="text-lg font-semibold mb-2 text-pink-700 bg-rose-300 rounded-xl border-pink-300 pl-3">
+<h1 className="text-lg font-semibold mb-2 text-pink-700 bg-rose-300 rounded-xl border-pink-300 px-3 py-2 break-words">
   {preview.prompt}
 </h1>
       <p className="text-sm text-pink-500 mb-4">

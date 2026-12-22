@@ -19,7 +19,7 @@ function App() {
     <AuthProvider>
       <BrowserRouter>
         <div
-          className="min-h-screen bg-cover bg-center bg-fixed"
+          className="min-h-dvh bg-cover bg-center md:bg-fixed"
           style={{ backgroundImage: `url(${bgTexture})` }}
         >
           <Navbar />
