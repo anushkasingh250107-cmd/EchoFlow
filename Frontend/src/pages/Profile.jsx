@@ -58,12 +58,12 @@ export default function Profile() {
   if (!profileUser) return null
 
   return (
-    <div className="max-w-2xl mx-auto p-6">
-      <div className="bg-white rounded-xl shadow-sm p-6">
+    <div className="max-w-2xl mx-auto p-4 sm:p-6">
+      <div className="bg-white rounded-xl shadow-sm p-4 sm:p-6">
 
         {/* Profile header */}
-        <div className="flex items-center gap-4 mb-6">
-          <div className="w-16 h-16 rounded-full bg-black text-white flex items-center justify-center text-lg font-semibold">
+        <div className="flex flex-wrap items-center gap-3 sm:gap-4 mb-6">
+          <div className="w-16 h-16 shrink-0 rounded-full bg-black text-white flex items-center justify-center text-lg font-semibold">
             {getInitials(profileUser.displayName)}
           </div>
           <div>
@@ -79,7 +79,7 @@ export default function Profile() {
           {isOwnProfile && (
             <Link
               to="/dashboard"
-              className="ml-auto text-xs border rounded px-3 py-1.5"
+              className="sm:ml-auto text-xs border rounded px-3 py-2"
             >
               Go to Dashboard
             </Link>

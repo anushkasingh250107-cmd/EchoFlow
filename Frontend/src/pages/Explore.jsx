@@ -47,11 +47,11 @@ export default function Explore() {
   }
 
   return (
-    <div className="max-w-5xl text-white mx-auto p-6">
+    <div className="max-w-5xl text-white mx-auto p-4 sm:p-6">
       <h1 className="text-lg font-medium mb-4 text-white">Explore public chains</h1>
 
       {/* Mode filter tabs */}
-      <div className="flex gap-2 mb-4">
+      <div className="flex flex-wrap gap-2 mb-4">
         {["all", "community", "friends"].map((m) => (
           <button
             key={m}
@@ -71,7 +71,7 @@ export default function Explore() {
           placeholder="Search chains..."
           value={searchInput}
           onChange={(e) => setSearchInput(e.target.value)}
-          className="w-full border rounded px-3 py-2 text-sm"
+          className="w-full border rounded px-3 py-2 text-sm bg-white text-gray-900"
         />
       </form>
 
@@ -87,7 +87,7 @@ export default function Explore() {
           <Link
             key={chain._id}
             to={`/chains/${chain._id}`}
-            className="border rounded-xl p-4 bg-rose-200 hover:border-gray-400 transition shadow-sm"
+            className="min-w-0 break-words border rounded-xl p-4 bg-rose-200 hover:border-gray-400 transition shadow-sm"
           >
             <div className="flex justify-between items-center mb-1">
               <p className="text-xs font-bold text-black uppercase">{chain.type}</p>

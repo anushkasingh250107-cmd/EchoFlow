@@ -90,7 +90,7 @@ export default function NewChain() {
   }
 
   return (
-    <div className="max-w-lg mx-auto mt-12 p-6 border rounded-lg bg-white">
+    <div className="max-w-lg mx-4 sm:mx-auto mt-6 sm:mt-12 p-4 sm:p-6 border rounded-lg bg-white">
       <h1 className="text-xl font-semibold mb-6">Create a new chain</h1>
 
       <form onSubmit={handleSubmit} className="space-y-5">
@@ -175,7 +175,7 @@ export default function NewChain() {
             onChange={(e) => setContent(e.target.value)}
             rows={5}
             placeholder={WRITE_LABEL[type]}
-            className="w-full border rounded px-3 py-2 text-sm resize-y"
+            className="w-full border rounded px-3 py-2 text-sm resize-y min-h-32"
           />
           <p className={`text-xs mt-1 ${wordCount > 500 ? "text-red-500" : "text-gray-400"}`}>
             {wordCount} / 500 words
