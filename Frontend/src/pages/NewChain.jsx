@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { useNavigate, useSearchParams } from "react-router-dom"
 import api from "../api/api"
 
@@ -28,6 +28,10 @@ export default function NewChain() {
   const [loadingPrompt, setLoadingPrompt] = useState(false)
   const [promptError, setPromptError] = useState("")
 
+  const [suggestions, setSuggestions] = useState([])
+  const [suggesting, setSuggesting] = useState(false)
+  const [suggestionError, setSuggestionError] = useState("")
+  const suggestionRequest = useRef(0)
   const [content, setContent] = useState("")
   const [error, setError] = useState("")
   const [loading, setLoading] = useState(false)
@@ -57,6 +61,23 @@ export default function NewChain() {
     setType(t)
     if (t === "appreciation") setMode("friends")
     setContent("")
+  }
+
+  const handleGetSuggestions = async () => {
+    const request = ++suggestionRequest.current
+    setSuggesting(true)
+    setSuggestionError("")
+    setSuggestions([])
+    try {
+      const res = await api.post("/ai/draft-suggestions", { type, prompt: promptText })
+      if (request === suggestionRequest.current) setSuggestions(res.data.suggestions || [])
+    } catch (err) {
+      if (request === suggestionRequest.current) {
+        setSuggestionError(err.response?.data?.error || "AI suggestions are unavailable right now.")
+      }
+    } finally {
+      if (request === suggestionRequest.current) setSuggesting(false)
+    }
   }
 
   const handleSubmit = async (e) => {
@@ -166,6 +187,31 @@ export default function NewChain() {
 
           {promptError && <p className="text-xs text-red-500 mt-1">{promptError}</p>}
         </div>
+
+        <section className="space-y-2" aria-label="AI suggestions">
+          <button
+            type="button"
+            onClick={handleGetSuggestions}
+            disabled={suggesting || loadingPrompt || !promptText}
+            className="text-sm px-3 py-2 rounded border border-rose-300 text-rose-700 disabled:opacity-50"
+          >
+            {suggesting ? "Thinking of ideas..." : "Suggest ideas with Gemini"}
+          </button>
+          <p className="text-xs text-gray-500">The selected topic is sent to Google Gemini. Avoid private details.</p>
+          {suggestionError && <p role="alert" className="text-xs text-red-500">{suggestionError}</p>}
+          <div className="space-y-2" aria-live="polite">
+            {suggestions.map((suggestion, index) => (
+              <div key={`${index}-${suggestion}`} className="rounded border border-rose-200 bg-white p-3 text-gray-800">
+                <p className="text-sm">{suggestion}</p>
+                <button
+                  type="button"
+                  onClick={() => setContent((current) => current.trim() ? `${current.trim()}\n\n${suggestion}` : suggestion)}
+                  className="mt-2 text-xs font-medium text-rose-700 underline"
+                >Add to my draft</button>
+              </div>
+            ))}
+          </div>
+        </section>
 
         {/* Space to write their first thought, right here */}
         <div>

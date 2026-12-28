@@ -282,7 +282,7 @@ export default function Chain() {
               </button>
             </div>
             {submitError && <p className="text-xs text-red-500 mt-2">{submitError}</p>}
-            {chain.type === "story" && canWrite && (
+            {canWrite && (
               <div className="mt-3 space-y-2">
                 <button
                   type="button"
@@ -290,10 +290,10 @@ export default function Chain() {
                   disabled={suggesting || submitting}
                   className="text-sm px-3 py-2 rounded border border-rose-300 text-rose-700 disabled:opacity-50"
                 >
-                  {suggesting ? "Thinking of ideas..." : "Suggest what happens next"}
+                  {suggesting ? "Thinking of ideas..." : "Suggest ideas with Gemini"}
                 </button>
                 <p className="text-xs text-gray-500">
-                  Recent story text is sent to Google Gemini. Google may use free-tier prompts and responses to improve its products, so avoid private details. Review, edit, or ignore ideas; nothing is added automatically.
+                  Recent contributions are sent to Google Gemini. Google may use free-tier prompts and responses to improve its products, so avoid private details. Review, edit, or ignore ideas; nothing is added automatically.
                 </p>
                 {suggestionError && <p role="alert" className="text-xs text-red-500">{suggestionError}</p>}
                 {suggestions.length > 0 && (
